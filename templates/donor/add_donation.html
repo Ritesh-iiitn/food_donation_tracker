@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}🍱 Add Donation{% endblock %}
+{% block content %}
+<div class="container py-5 fade-in">
+  <div class="card p-4 shadow-lg mx-auto" style="max-width: 600px;">
+    <h2 class="text-center mb-4 fw-bold text-primary">Add a Donation</h2>
+    <form method="post" action="{{ url_for('add_donation') }}">
+      <div class="mb-3">
+        <label class="form-label">Food Name</label>
+        <input class="form-control" name="food_name" placeholder="Enter food name (e.g., Rice, Biryani)" required>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Quantity</label>
+          <input class="form-control" name="food_quantity" type="number" min="1" value="1" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Unit</label>
+          <input class="form-control" name="quantity_unit" placeholder="plates/kg" value="plates">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Pickup Location</label>
+          <input class="form-control" name="location" placeholder="Enter pickup location" required>
+        </div>
+      </div>
+
+      <div class="mb-3 mt-3">
+        <label class="form-label">Expiry Time (optional)</label>
+        <input class="form-control" name="expiry_time" type="datetime-local">
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-glow px-4 py-2" type="submit">🚀 Post Donation</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    font-family: "Inter", sans-serif;
+  }
+
+  .card {
+    border: none;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    color: #e2e8f0;
+  }
+
+  .form-label {
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  .form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .form-control::placeholder {
+    color: #94a3b8;
+  }
+
+  .form-control:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #60a5fa;
+    box-shadow: 0 0 8px rgba(96, 165, 250, 0.6);
+  }
+
+  .btn-glow {
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.8);
+    transform: translateY(-2px);
+  }
+
+  h2 {
+    color: #93c5fd;
+  }
+
+  .fade-in {
+    animation: fadeInUp 1s ease-in-out;
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block title %}About Us - Food Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="about-section py-5 text-light">
+  <div class="container">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="fw-bold text-gradient mb-3">🍲 About Food Donation Tracker</h1>
+      <p class="text-muted mx-auto" style="max-width: 700px;">
+        Our mission is simple — to bridge the gap between surplus food and hungry mouths.  
+        We connect generous donors like restaurants, events, and individuals with NGOs and shelters that distribute food to those in need.
+      </p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="card glass-card p-4 h-100">
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-bullseye text-cyan fs-2 me-3"></i>
+            <h4 class="fw-bold mb-0">Our Mission</h4>
+          </div>
+          <p class="text-muted">
+            To reduce food waste and hunger by creating a transparent, easy-to-use platform  
+            where surplus food can quickly reach NGOs that need it most.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card glass-card p-4 h-100">
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-lightbulb-fill text-warning fs-2 me-3"></i>
+            <h4 class="fw-bold mb-0">Our Vision</h4>
+          </div>
+          <p class="text-muted">
+            A world where no edible food goes to waste, and every meal helps nourish lives.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="text-center mb-4">
+      <h3 class="fw-bold text-cyan">How It Works</h3>
+      <p class="text-muted">Three simple steps to make a difference</p>
+    </div>
+
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="card glass-card h-100 p-4">
+          <div class="icon-circle bg-cyan text-dark mb-3">
+            <i class="bi bi-shop fs-2"></i>
+          </div>
+          <h5 class="fw-bold">1. Donors Post Surplus Food</h5>
+          <p class="text-muted">Restaurants and individuals can quickly post available food items through the app.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card glass-card h-100 p-4">
+          <div class="icon-circle bg-success text-dark mb-3">
+            <i class="bi bi-truck fs-2"></i>
+          </div>
+          <h5 class="fw-bold">2. NGOs Request Pickup</h5>
+          <p class="text-muted">Partner NGOs can browse nearby donations and request to collect food efficiently.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card glass-card h-100 p-4">
+          <div class="icon-circle bg-warning text-dark mb-3">
+            <i class="bi bi-bar-chart-line fs-2"></i>
+          </div>
+          <h5 class="fw-bold">3. Track & Celebrate Impact</h5>
+          <p class="text-muted">Both donors and NGOs can track donations, view statistics, and see the difference they make.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-5">
+      <a href="{{ url_for('register') }}" class="btn btn-glow btn-lg px-4">
+        <i class="bi bi-person-plus-fill me-2"></i> Join Our Mission
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #f1f5f9;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-cyan {
+    color: #38bdf8;
+  }
+
+  .about-section {
+    margin-top: 40px;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.25);
+  }
+
+  .icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-glow {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(6, 182, 212, 0.5);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #06b6d4, #3b82f6);
+    border-radius: 10px;
+  }
+</style>
+{% endblock %}

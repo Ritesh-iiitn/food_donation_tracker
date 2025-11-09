@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Available Donations - Food Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="available-donations py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold text-gradient">Available Donations</h1>
+      <p class="subtitle-text">Browse donations from generous restaurants and individuals, and request what your NGO needs most.</p>
+    </div>
+
+    {% if donations %}
+    <div class="row g-4">
+      {% for d in donations %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card donation-card shadow-lg border-0 h-100">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title fw-bold text-dark mb-3">{{ d.food_name }}</h5>
+              <p class="text-muted mb-1">
+                <i class="bi bi-box-seam me-1 text-primary"></i>
+                Quantity: <strong>{{ d.food_quantity }} {{ d.quantity_unit }}</strong>
+              </p>
+              <p class="text-muted mb-1">
+                <i class="bi bi-geo-alt-fill me-1 text-danger"></i>
+                {{ d.location }}
+              </p>
+              <p class="text-muted mb-2">
+                <i class="bi bi-person-fill me-1 text-success"></i>
+                Donor: {{ d.donor_name }}
+              </p>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <small class="text-secondary">
+                <i class="bi bi-clock me-1"></i>
+                Posted {{ d.created_at.strftime('%Y-%m-%d %H:%M') if d.created_at else '' }}
+              </small>
+              <form method="post" action="{{ url_for('request_donation', donation_id=d.id) }}">
+                <button class="btn btn-gradient btn-sm px-3 py-2">
+                  <i class="bi bi-hand-index-thumb me-1"></i>Request
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-emoji-frown fs-1 mb-3 d-block"></i>
+      <h5>No donations available right now</h5>
+      <p>Check back soon — new donations are added frequently.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #dbe8f5 0%, #e6f2ef 100%);
+  }
+
+  .available-donations {
+    background: linear-gradient(135deg, #e9effa 0%, #f3f9f5 100%);
+    border-radius: 20px;
+    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle-text {
+    color: #6c757d;
+    font-size: 1.1rem;
+  }
+
+  .donation-card {
+    border-radius: 18px;
+    transition: all 0.3s ease;
+    background: #fdfefe;
+  }
+
+  .donation-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-gradient {
+    background: linear-gradient(135deg, #6a93cb, #a4bfef);
+    border: none;
+    color: white;
+    transition: 0.3s ease;
+  }
+
+  .btn-gradient:hover {
+    background: linear-gradient(135deg, #567bb8, #91aad8);
+    color: #fff;
+  }
+
+  .text-muted i {
+    opacity: 0.8;
+  }
+</style>
+{% endblock %}

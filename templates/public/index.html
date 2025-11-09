@@ -1,0 +1,358 @@
+{% extends 'base.html' %}
+{% block title %}🏠 Home - Food Donation Tracker{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center text-light py-5">
+  <div class="container">
+    <h1 class="display-4 fw-bold mb-3 text-glow">🍲 Reduce Food Waste. Feed People.</h1>
+    <p class="lead mb-4 opacity-75">Connecting restaurants with surplus food to NGOs and shelters that need it most.</p>
+    <div>
+      <a href="{{ url_for('register') }}" class="btn btn-lg btn-glow-light fw-semibold me-2 px-4 py-2">Join Now</a>
+      <a href="{{ url_for('partners') }}" class="btn btn-lg btn-outline-light fw-semibold px-4 py-2">Find NGOs</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 features-section text-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4 text-gradient">How It Works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card feature-card border-0 p-4 h-100 text-center rounded-4">
+          <div class="feature-icon fs-1 mb-3">🍽️</div>
+          <h5 class="fw-bold text-white mb-2">For Donors</h5>
+          <p class="opacity-75">Post surplus food donations with pickup details in just a few clicks.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card border-0 p-4 h-100 text-center rounded-4">
+          <div class="feature-icon fs-1 mb-3">🤝</div>
+          <h5 class="fw-bold text-white mb-2">For NGOs</h5>
+          <p class="opacity-75">Find available food nearby and request donations that fit your needs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card feature-card border-0 p-4 h-100 text-center rounded-4">
+          <div class="feature-icon fs-1 mb-3">📊</div>
+          <h5 class="fw-bold text-white mb-2">Track Impact</h5>
+          <p class="opacity-75">Measure your contribution with real-time statistics and success stories.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section text-center py-5">
+  <div class="container">
+    <h2 class="fw-bold text-white mb-3 text-glow">Together, we can end hunger and reduce waste 🌎</h2>
+    <a href="{{ url_for('register') }}" class="btn btn-lg btn-glow-light px-5 py-2 fw-semibold">Get Started</a>
+  </div>
+</section>
+
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Floating particles animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(6, 182, 212, 0.4);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 60px 40px;
+      max-width: 1000px;
+      margin: 60px auto;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-section h1 {
+      position: relative;
+      font-size: 2.8rem;
+      color: #e2e8f0;
+      margin-bottom: 15px;
+      text-shadow: 0 0 20px rgba(37, 117, 252, 0.4);
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-section p {
+      position: relative;
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeIn 1s ease-out 0.3s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .btn-glow-light {
+      position: relative;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      margin-top: 30px;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+      animation: fadeIn 1s ease-out 0.6s both;
+    }
+
+    .btn-glow-light:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 30px rgba(6, 182, 212, 0.5);
+    }
+
+    /* Features Section */
+    .features-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 30px;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out both;
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.1s; }
+    .feature-card:nth-child(2) { animation-delay: 0.2s; }
+    .feature-card:nth-child(3) { animation-delay: 0.3s; }
+    .feature-card:nth-child(4) { animation-delay: 0.4s; }
+    .feature-card:nth-child(5) { animation-delay: 0.5s; }
+    .feature-card:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .feature-card:hover::before {
+      left: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(6, 182, 212, 0.3);
+      border-color: rgba(6, 182, 212, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      display: inline-block;
+      filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.4));
+    }
+
+    .feature-card h3 {
+      color: #f8fafc;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .feature-card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      border-radius: 20px;
+      padding: 70px 40px;
+      text-align: center;
+      margin: 80px auto 60px;
+      max-width: 1000px;
+      box-shadow: 0 8px 30px rgba(37, 117, 252, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cta-section h2 {
+      position: relative;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .cta-section p {
+      position: relative;
+      font-size: 1.15rem;
+      opacity: 0.95;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .cta-section .btn-light {
+      position: relative;
+      background: #f8fafc;
+      color: #1e3a8a;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 14px 32px;
+      transition: all 0.3s ease;
+      border: none;
+      margin-top: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-section .btn-light:hover {
+      background: #e2e8f0;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #06b6d4, #3b82f6);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #0891b2, #2563eb);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2rem;
+      }
+
+      .hero-section {
+        padding: 40px 25px;
+        margin: 30px 20px;
+      }
+
+      .features-section {
+        padding: 40px 20px;
+        gap: 20px;
+      }
+
+      .cta-section {
+        padding: 50px 25px;
+        margin: 50px 20px 40px;
+      }
+
+      .cta-section h2 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+{% endblock %}

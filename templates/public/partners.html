@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}🤝 Partner NGOs{% endblock %}
+{% block content %}
+<div class="partners-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-gradient mb-3">Our Partner NGOs</h2>
+      <p class="text-light opacity-75 fs-5">Working hand-in-hand to ensure no food goes to waste and every meal finds a home 🍲</p>
+    </div>
+
+    {% if ngos %}
+      <div class="row g-4 justify-content-center">
+        {% for ngo in ngos %}
+        <div class="col-md-4">
+          <div class="card ngo-card border-0 shadow-lg text-center p-4 h-100 rounded-4">
+            <div class="icon mb-3" style="font-size: 50px;">🏢</div>
+            <h4 class="fw-semibold text-light mb-2">{{ ngo.name }}</h4>
+            <p class="text-light opacity-75 mb-2"><i class="bi bi-geo-alt-fill text-danger"></i> {{ ngo.address or 'Address not provided' }}</p>
+            <p class="text-light opacity-75"><i class="bi bi-telephone-fill text-success"></i> {{ ngo.phone or 'Not Available' }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center text-light mt-5">
+        <h5>No NGOs registered yet 😔</h5>
+        <p>Be the first to partner with us and make an impact!</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  /* Background with animated gradient */
+  .partners-section {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    min-height: 100vh;
+  }
+
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* NGO Cards with glowing gradient effect */
+  .ngo-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  .ngo-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(118, 75, 162, 0.6);
+    border-color: rgba(118, 75, 162, 0.6);
+  }
+
+  /* Gradient title */
+  .text-gradient {
+    background: linear-gradient(90deg, #60a5fa, #a78bfa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Text glow animation */
+  .ngo-card h4 {
+    text-shadow: 0 0 5px rgba(118, 75, 162, 0.4);
+  }
+
+  /* Scrollbar styling (optional aesthetic) */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a78bfa, #60a5fa);
+    border-radius: 10px;
+  }
+</style>
+{% endblock %}

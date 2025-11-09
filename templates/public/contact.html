@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us - Food Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="py-5 contact-section text-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold text-gradient mb-3">📩 Get in Touch</h1>
+      <p class="text-muted">We’d love to hear from you! Reach out for support, feedback, or partnership inquiries.</p>
+    </div>
+
+    <div class="row g-4 align-items-center">
+      <!-- Contact Info -->
+      <div class="col-md-5">
+        <div class="card glass-card p-4 h-100">
+          <h4 class="fw-bold mb-3 text-cyan">Contact Information</h4>
+          <p><i class="bi bi-envelope-fill text-cyan me-2"></i><strong>Email:</strong> support@fooddonation.local</p>
+          <p><i class="bi bi-telephone-fill text-cyan me-2"></i><strong>Phone:</strong> +91 99999 99999</p>
+          <p><i class="bi bi-geo-alt-fill text-cyan me-2"></i><strong>Address:</strong> Food Donation HQ, Mumbai, India</p>
+          <hr class="border-secondary">
+          <p class="text-muted small">Our support team is available Mon–Sat, 9 AM–6 PM IST</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-7">
+        <div class="card glass-card p-4">
+          <h4 class="fw-bold mb-3 text-cyan">Send Us a Message</h4>
+          <form>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <input type="text" class="form-control custom-input" placeholder="Your Name" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <input type="email" class="form-control custom-input" placeholder="Your Email" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control custom-input" placeholder="Subject" required>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control custom-input" rows="4" placeholder="Your Message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-glow px-4 py-2 fw-semibold">
+              <i class="bi bi-send-fill me-2"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* === Dark Classy Theme === */
+  body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #f1f5f9;
+  }
+
+  .contact-section {
+    margin-top: 40px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-cyan {
+    color: #38bdf8;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.25);
+  }
+
+  /* === Input Fields === */
+  .custom-input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .custom-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .custom-input::placeholder {
+    color: #94a3b8;
+  }
+
+  /* === Button === */
+  .btn-glow {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(6, 182, 212, 0.5);
+  }
+
+  /* === Scrollbar === */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #06b6d4, #3b82f6);
+    border-radius: 10px;
+  }
+</style>
+{% endblock %}

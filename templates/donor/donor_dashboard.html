@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% block title %}Donor Dashboard - Food Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="donor-dashboard py-5 fade-in">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="fw-bold text-primary mb-0">Donor Dashboard</h1>
+      <a class="btn btn-glow px-4 py-2" href="{{ url_for('add_donation') }}">
+        <i class="bi bi-plus-circle me-1"></i> Add Donation
+      </a>
+    </div>
+
+    {% if donations %}
+    <div class="card p-4 mb-4">
+      <div class="table-responsive">
+        <table class="table align-middle text-light mb-0">
+          <thead>
+            <tr class="text-primary">
+              <th>Food Item</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Posted On</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in donations %}
+            <tr>
+              <td class="fw-semibold">{{ d.food_name }}</td>
+              <td>{{ d.food_quantity }}</td>
+              <td>{{ d.quantity_unit }}</td>
+              <td>{{ d.location }}</td>
+              <td>
+                <span class="badge 
+                  {% if d.status == 'pending' %}bg-warning text-dark
+                  {% elif d.status == 'claimed' %}bg-info
+                  {% elif d.status == 'completed' %}bg-success
+                  {% else %}bg-secondary
+                  {% endif %}">
+                  {{ d.status | capitalize }}
+                </span>
+              </td>
+              <td>{{ d.created_at.strftime('%Y-%m-%d %H:%M') if d.created_at else '—' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-box-seam fs-1 mb-3 d-block"></i>
+      <h5>No donations yet</h5>
+      <p>You haven’t added any donations. Start contributing now!</p>
+      <a href="{{ url_for('add_donation') }}" class="btn btn-glow mt-3">
+        <i class="bi bi-plus-circle me-1"></i> Add Donation
+      </a>
+    </div>
+    {% endif %}
+
+    <!-- 🟩 Feedback Section -->
+    <div class="card p-4 mt-5">
+      <h3 class="text-primary mb-3"><i class="bi bi-chat-dots me-2"></i>Your Feedbacks</h3>
+      {% if feedbacks %}
+        <ul class="list-group list-group-flush">
+          {% for f in feedbacks %}
+          <li class="list-group-item bg-transparent text-light border-secondary">
+            <strong>Rating:</strong> ⭐ {{ f.rating }}/5<br>
+            <p class="mb-1">{{ f.message }}</p>
+            <small class="text-muted">Received on {{ f.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+          </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No feedback received yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    font-family: "Inter", sans-serif;
+  }
+
+  .card {
+    border: none;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    color: #e2e8f0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .btn-glow {
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-shadow: 0 0 0 rgba(59,130,246,0.4);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.8);
+    transform: translateY(-2px);
+  }
+
+  .table {
+    color: #e2e8f0;
+  }
+
+  .table thead tr {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transition: background 0.3s ease;
+  }
+
+  .text-muted {
+    color: #94a3b8 !important;
+  }
+
+  .text-primary {
+    color: #60a5fa !important;
+  }
+
+  h1, h5 {
+    color: #93c5fd;
+  }
+
+  .fade-in {
+    animation: fadeInUp 1s ease-in-out;
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}

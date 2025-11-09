@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Food Donation Tracker</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f1f2f6;
+      color: #2f3640;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #273c75;
+      margin-bottom: 40px;
+    }
+    h2 {
+      color: #192a56;
+      margin-top: 40px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background-color: #40739e;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f5f6fa;
+    }
+  </style>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+
+  <h2>🧍 Donors</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Address</th>
+      <th>Created At</th>
+    </tr>
+    {% for donor in donors %}
+    <tr>
+      <td>{{ donor.id }}</td>
+      <td>{{ donor.name }}</td>
+      <td>{{ donor.email }}</td>
+      <td>{{ donor.phone }}</td>
+      <td>{{ donor.address }}</td>
+      <td>{{ donor.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>🏢 NGOs</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Address</th>
+      <th>Created At</th>
+    </tr>
+    {% for ngo in ngos %}
+    <tr>
+      <td>{{ ngo.id }}</td>
+      <td>{{ ngo.name }}</td>
+      <td>{{ ngo.email }}</td>
+      <td>{{ ngo.phone }}</td>
+      <td>{{ ngo.address }}</td>
+      <td>{{ ngo.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</body>
+</html>

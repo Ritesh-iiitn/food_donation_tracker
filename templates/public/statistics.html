@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block title %}📊 Platform Statistics{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .report-header h1 {
+    font-weight: 800;
+    color: #60a5fa;
+    letter-spacing: 0.6px;
+  }
+
+  .report-header p {
+    color: #cbd5e1;
+  }
+
+  .card {
+    border: none;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transition: all 0.4s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .table {
+    color: #f1f5f9;
+  }
+
+  .table thead {
+    background: rgba(148, 163, 184, 0.1);
+  }
+
+  .badge {
+    font-size: 0.9rem;
+    border-radius: 12px;
+    padding: 6px 12px;
+  }
+
+  .text-secondary {
+    color: #a5b4fc !important;
+  }
+
+  .btn-glow {
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+    color: #fff;
+    border: none;
+    transition: 0.3s ease;
+    border-radius: 10px;
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 20px rgba(59,130,246,0.6);
+    transform: translateY(-2px);
+  }
+
+  .fade-in {
+    animation: fadeInUp 1s ease-in-out;
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  hr {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  th {
+    color: #93c5fd;
+  }
+
+  td {
+    color: #e2e8f0;
+  }
+</style>
+
+<div class="container py-5 fade-in">
+  <div class="text-center mb-5 report-header">
+    <h1>📊 Platform Insights</h1>
+    <p class="fs-5">Elegant overview of donations, NGOs, and donor activity</p>
+    <hr class="w-25 mx-auto opacity-50">
+  </div>
+
+  <div class="row g-4">
+    <!-- Donation Summary -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card text-center p-4">
+        <h5 class="text-secondary fw-semibold mb-3">💸 Donation Status Summary</h5>
+        <table class="table table-hover table-sm align-middle mb-0">
+          <thead>
+            <tr><th>Status</th><th>Count</th></tr>
+          </thead>
+          <tbody>
+            {% for row in status_summary %}
+            <tr>
+              <td class="fw-semibold">{{ row.status }}</td>
+              <td><span class="badge bg-primary px-3 py-2">{{ row.cnt }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="text-muted text-center">No data yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Top Donors -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card text-center p-4">
+        <h5 class="text-secondary fw-semibold mb-3">🏆 Top Donors</h5>
+        <table class="table table-hover table-sm align-middle mb-0">
+          <thead>
+            <tr><th>Donor</th><th>Posts</th></tr>
+          </thead>
+          <tbody>
+            {% for d in top_donors %}
+            <tr>
+              <td class="fw-semibold">{{ d.name }}</td>
+              <td><span class="badge bg-success px-3 py-2">{{ d.donated_count }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="text-muted text-center">No donors found</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Top NGOs -->
+    <div class="col-lg-4 col-md-12">
+      <div class="card text-center p-4">
+        <h5 class="text-secondary fw-semibold mb-3">🤝 Top NGOs</h5>
+        <table class="table table-hover table-sm align-middle mb-0">
+          <thead>
+            <tr><th>NGO</th><th>Requests</th></tr>
+          </thead>
+          <tbody>
+            {% for g in top_ngos %}
+            <tr>
+              <td class="fw-semibold">{{ g.name }}</td>
+              <td><span class="badge bg-warning text-dark px-3 py-2">{{ g.received_count }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="text-muted text-center">No NGO data yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-5">
+    <a href="{{ url_for('index') }}" class="btn btn-glow px-4 py-2 fw-semibold">
+      <i class="bi bi-arrow-left-circle me-2"></i>Back to Home
+    </a>
+  </div>
+</div>
+{% endblock %}

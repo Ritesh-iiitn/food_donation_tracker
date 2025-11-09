@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+  <h4>📊 System Statistics</h4>
+  <table class="table table-bordered">
+    <tr><th>Total Donors</th><td>{{ stats.total_donors }}</td></tr>
+    <tr><th>Total NGOs</th><td>{{ stats.total_ngos }}</td></tr>
+    <tr><th>Total Admins</th><td>{{ stats.total_admins }}</td></tr>
+    <tr><th>Total Donations</th><td>{{ stats.total_donations }}</td></tr>
+    <tr><th>Total Requests</th><td>{{ stats.total_requests }}</td></tr>
+  </table>
+
+  <hr>
+
+  <h4>👥 Donors</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for donor in donors %}
+      <tr>
+        <td>{{ donor.name }}</td>
+        <td>{{ donor.email }}</td>
+        <td>{{ donor.phone }}</td>
+        <td>{{ donor.address }}</td>
+        <td>{{ donor.created_at.strftime('%Y-%m-%d') if donor.created_at else '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>🏢 NGOs</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ngo in ngos %}
+      <tr>
+        <td>{{ ngo.name }}</td>
+        <td>{{ ngo.email }}</td>
+        <td>{{ ngo.phone }}</td>
+        <td>{{ ngo.address }}</td>
+        <td>{{ ngo.created_at.strftime('%Y-%m-%d') if ngo.created_at else '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>🍱 Recent Donations</h4>
+  <ul>
+    {% for d in donations %}
+      <li><b>{{ d.food_name }}</b> from {{ d.donor_name }} — {{ d.status }}</li>
+    {% endfor %}
+  </ul>
+
+  <h4>📦 Recent Requests</h4>
+  <ul>
+    {% for r in requests %}
+      <li>Requested by {{ r.ngo_name }} — {{ r.status }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
